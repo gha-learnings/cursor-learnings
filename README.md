@@ -2,7 +2,7 @@
 
 **40% in-office attendance calendar** with India holidays for the next five years (2026–2030).
 
-Live on GitHub Pages after enabling Pages (Settings → Pages → Source: GitHub Actions):
+Live site (after Pages is enabled):
 
 `https://gha-learnings.github.io/cursor-learnings/`
 
@@ -26,39 +26,34 @@ Fixed national holidays every year: Republic Day (26 Jan), Independence Day (15 
 
 ## Local use
 
-Open `index.html` in a browser, or serve the folder:
+Open `docs/index.html` in a browser, or:
 
 ```bash
-python3 -m http.server 8080
+python3 -m http.server 8080 --directory docs
 ```
 
 Then visit `http://localhost:8080`.
 
-## Enable GitHub Pages
+## Enable GitHub Pages (required)
 
-1. Merge this branch to `main`
-2. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**
-3. The workflow in `.github/workflows/pages.yml` deploys on every push to `main`
-# cursor-learnings
+GitHub Actions cannot create the Pages site for this org (token lacks permission). Enable branch deploy once:
 
-A minimal learning sandbox for Cursor Cloud Agent development.
+1. Open https://github.com/gha-learnings/cursor-learnings/settings/pages
+2. **Build and deployment → Source** → **Deploy from a branch**
+3. Branch: **main** · Folder: **/docs** → **Save**
+4. Wait about a minute, then open https://gha-learnings.github.io/cursor-learnings/
 
-## Development
+You should see `has_pages: true` / a green Pages check after Save. Choosing “GitHub Actions” alone is not enough for this repository.
+
+## Cloud Agent sandbox
+
+This repo also includes a small Express notes API for Cloud Agent practice:
 
 ```bash
-npm ci          # install dependencies
-npm test        # run automated tests
-npm run dev     # start dev server with hot reload on port 3000
-npm start       # start production server
+npm ci
+npm test
+npm run dev   # port 3000
 ```
 
-## API
-
-- `GET /health` — health check
-- `GET /api/notes` — list notes
-- `POST /api/notes` — create a note (`{ "text": "..." }`)
-
-## Cloud Agent scripts
-
-- `scripts/cloud-agent-install.sh` — idempotent dependency install
-- `scripts/cloud-agent-start.sh` — start the API server and wait for readiness
+- `scripts/cloud-agent-install.sh` — install dependencies
+- `scripts/cloud-agent-start.sh` — start API and wait for readiness
