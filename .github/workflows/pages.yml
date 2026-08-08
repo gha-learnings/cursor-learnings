@@ -33,6 +33,9 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          # Auto-create the Pages site if Settings → Pages is not configured yet
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
