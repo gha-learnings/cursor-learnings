@@ -1,0 +1,5 @@
+# Ignore editor / OS noise; site is static
+.DS_Store
+*.log
+.idea/
+.vscode/
